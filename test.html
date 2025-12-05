@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google Tag Manager -->
+    <script>(function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({
+                'gtm.start':
+                    new Date().getTime(), event: 'gtm.js'
+            }); var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-WMVLPL3V');
+    </script>
+    <!-- End GTM -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GTM Multi Event Test</title>
+
+    
+</head>
+
+<body>
+    <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WMVLPL3V"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+    <h1>Test 10 Events vào Google Tag Manager</h1>
+
+    <button onclick="sendEvent('test_simple')">1. Simple Event</button><br><br>
+
+    <button onclick="sendEvent('user_signup', {user_id: 999, plan: 'free'})">
+        2. User Signup
+    </button><br><br>
+
+    <button onclick="sendEvent('purchase', {value: 100, currency: 'USD', item: 'Sword'})">
+        3. Purchase
+    </button><br><br>
+
+    <button onclick="sendEvent('add_to_cart', {item_id: 'A1', qty: 2})">
+        4. Add To Cart
+    </button><br><br>
+
+    <button onclick="sendEvent('level_up', {level: 5, xp: 1500})">
+        5. Level Up
+    </button><br><br>
+
+    <button onclick="sendEvent('search', {query: 'iphone 16'})">
+        6. Search
+    </button><br><br>
+
+    <button onclick="sendEvent('screen_view', {screen_name: 'Home'})">
+        7. Screen View
+    </button><br><br>
+
+    <button onclick="sendEvent('login', {method: 'google'})">
+        8. Login
+    </button><br><br>
+
+    <button onclick="sendEvent('video_play', {video_id: 'intro1', progress: '0%'})">
+        9. Video Play
+    </button><br><br>
+
+    <button onclick="sendEvent('tutorial_complete', {step: 7})">
+        10. Tutorial Complete
+    </button><br><br>
+
+    <script>
+        function sendEvent(eventName, params = {}) {
+            dataLayer.push({
+                event: eventName,
+                ...params,
+            });
+            console.log("Event sent:", eventName, params);
+            alert("Sent event: " + eventName);
+        }
+    </script>
+</body>
+
+</html>
